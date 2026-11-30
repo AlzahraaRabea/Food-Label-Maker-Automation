@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- One end-to-end flow, run once. Never run in parallel: it uses the ONE sample recipe. -->
+<suite name="FLM Part 3 - UI automation" verbose="1">
+    <test name="Login, add allergen ingredients, save, clean up">
+        <classes>
+            <class name="org.example.tests.RecipeBuilderTest"/>
+        </classes>
+    </test>
+</suite>

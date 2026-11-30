@@ -1,0 +1,42 @@
+name: UI tests (manual run)
+
+# Manual trigger ONLY - no push/schedule runs against the production site.
+on:
+  workflow_dispatch:
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run tests (headless Chrome)
+        env:
+          FLM_EMAIL: ${{ secrets.FLM_EMAIL }}
+          FLM_PASSWORD: ${{ secrets.FLM_PASSWORD }}
+        run: mvn -B test -DHEADLESS=true
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: html-report
+          path: |
+            target/surefire-reports/
+            test-output/
+          if-no-files-found: ignore
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: target/screenshots/
+          if-no-files-found: ignore

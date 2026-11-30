@@ -1,0 +1,11 @@
+# build + reports (copy the report folder into your submission manually)
+target/
+test-output/
+out/
+
+# IDE
+.idea/
+*.iml
+
+# SECRETS - never commit
+config/credentials.properties
